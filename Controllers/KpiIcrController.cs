@@ -1,6 +1,6 @@
 ﻿
 using kpi_icr_project.Enums;
-using kpi_icr_project.models;
+using kpi_icr_project.Interfaces;
 using kpi_icr_project.Models;
 using kpi_icr_project.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using System.Text.RegularExpressions;
 
 
 namespace KpiIcrApi.Controllers;
@@ -110,6 +111,35 @@ public class KpiIcrController : ControllerBase
         catch(Exception e)
         {
             return BadRequest("error");
+        }
+    }
+
+    [HttpGet("by-element")]
+    public async Task<IActionResult> GetSiteByElement([FromQuery] string element)
+    {
+        try
+        {
+            var query = _context.KpiIcrs.AsQueryable();
+            if (string.IsNullOrWhiteSpace(element))
+            return BadRequest("Element is required.");
+
+            var el = query.FirstOrDefaultAsync(k => k.Element == element);
+            if (el == null)
+            {
+                return NotFound("Element not found");
+            }
+
+            var site = Regex.Match(element, @"^[A-Z][0-9]{4}").Value;
+
+            if (string.IsNullOrEmpty(site))
+                return NotFound("Site not found for given element.");
+
+            return Ok(site);
+        }
+        catch (Exception)
+        {
+
+            throw;
         }
     }
 }

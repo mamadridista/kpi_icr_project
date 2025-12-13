@@ -3,7 +3,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace kpi_icr_project.models
+namespace kpi_icr_project.Models
 {
     [Table("kpi_icr", Schema = "public")]
     public class KpiIcr

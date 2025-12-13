@@ -57,7 +57,7 @@
     "Parameters": [],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[kpi_icr_project.models.KpiIcr, kpi_icr_project, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[kpi_icr_project.Models.KpiIcr, kpi_icr_project, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -83,7 +83,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "kpi_icr_project.models.KpiIcr",
+        "Type": "kpi_icr_project.Models.KpiIcr",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -92,6 +92,22 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "KpiIcrApi.Controllers.KpiIcrController",
+    "Method": "GetSiteByElement",
+    "RelativePath": "api/KpiIcr/by-element",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "element",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "KpiIcrApi.Controllers.KpiIcrController",
@@ -119,7 +135,7 @@
     ],
     "ReturnTypes": [
       {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[kpi_icr_project.models.KpiIcr, kpi_icr_project, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[kpi_icr_project.Models.KpiIcr, kpi_icr_project, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

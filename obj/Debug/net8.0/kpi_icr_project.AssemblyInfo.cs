@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("kpi_icr_project")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78d77a9676f0831dcdbfdfed1b04e3909520ad05")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb4b45ae0919a772be42a6f237b81f174e35aaec")]
 [assembly: System.Reflection.AssemblyProductAttribute("kpi_icr_project")]
 [assembly: System.Reflection.AssemblyTitleAttribute("kpi_icr_project")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

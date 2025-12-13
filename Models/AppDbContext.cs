@@ -1,5 +1,4 @@
 ﻿using kpi_icr_project.Enums;
-using kpi_icr_project.models;
 using Microsoft.EntityFrameworkCore;
 
 namespace kpi_icr_project.Models

@@ -141,3 +141,4 @@ C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net8.0\staticwebassets.bui
 C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net8.0\swae.build.ex.cache
 C:\Users\mamad\source\repos\kpi_icr_project\bin\Debug\net8.0\BCrypt.Net-Next.dll
 C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net8.0\kpi_icr_project.sourcelink.json
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
