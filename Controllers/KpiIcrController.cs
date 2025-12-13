@@ -1,10 +1,13 @@
 ﻿
+using kpi_icr_project.Enums;
 using kpi_icr_project.models;
 using kpi_icr_project.Models;
+using kpi_icr_project.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 
 namespace KpiIcrApi.Controllers;
@@ -14,17 +17,21 @@ namespace KpiIcrApi.Controllers;
 public class KpiIcrController : ControllerBase
 {
     private readonly AppDbContext _context;
+    private readonly AccessService _access;
 
-    public KpiIcrController(AppDbContext context)
+    public KpiIcrController(AppDbContext context, AccessService access)
     {
         _context = context;
+        _access = access;
     }
 
     // GET: api/kpiicr
     [HttpGet]
-    [Authorize]
+    [Authorize(Policy = "AdminOnly")]
     public async Task<ActionResult<IEnumerable<KpiIcr>>> GetKpiIcrs()
     {
+        await _access.EnsureRoleAsync(UserRole.Admin);
+
         var query = _context.KpiIcrs.AsQueryable();
 
         var total = await query.CountAsync();
@@ -41,17 +48,26 @@ public class KpiIcrController : ControllerBase
 
     // GET: api/kpiicr/5
     [HttpGet("{id}")]
-    [Authorize]
     public async Task<ActionResult<KpiIcr>> GetKpiIcr(int id)
     {
-        var item = await _context.KpiIcrs.FindAsync(id);
-        if (item == null) return NotFound();
-        return Ok(item);
+        try
+        {
+            await _access.EnsureRoleAsync(UserRole.Admin, UserRole.Manager);
+
+            var item = await _context.KpiIcrs.FindAsync(id);
+            if (item == null) return NotFound();
+            return Ok(item);
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            return Forbid();
+        }
+
     }
 
     // GET: api/kpiicr/filter?site=TEH&region=North
     [HttpGet("filter")]
-    [Authorize]
+    [Authorize(Policy = "UserOrAbove")]
     public async Task<ActionResult<IEnumerable<KpiIcr>>> Filter(
         [FromQuery] string? site = null,
         [FromQuery] string? region = null,

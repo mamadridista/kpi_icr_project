@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Users\mamad\source\repos\kpi_icr_project\bin\Release\net8.0\publish\</_PublishTargetUrl>
+    <History>True|2025-12-13T07:10:10.3851773Z||;True|2025-12-12T20:43:57.0194825+03:30||;True|2025-12-09T16:53:56.1256633+03:30||;True|2025-12-09T15:42:51.0318299+03:30||;True|2025-12-09T15:39:36.5966785+03:30||;False|2025-12-09T15:39:24.4565958+03:30||;True|2025-12-09T15:33:50.7696497+03:30||;False|2025-12-09T15:33:14.3531348+03:30||;False|2025-12-09T15:32:56.7211602+03:30||;False|2025-12-09T15:32:43.3891775+03:30||;False|2025-12-09T15:32:24.0874589+03:30||;False|2025-12-09T15:18:38.4830968+03:30||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+</Project>

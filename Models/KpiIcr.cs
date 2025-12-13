@@ -21,7 +21,7 @@ namespace kpi_icr_project.models
         public string? KpiName { get; set; } = string.Empty;
 
         [Column("CR_Day")]
-        public TimeSpan? CrDay { get; set; }
+        public DateTime? CrDay { get; set; }
 
         [Column("rolling_mean")]
         public double? RollingMean { get; set; }
@@ -85,7 +85,7 @@ namespace kpi_icr_project.models
         public string? Region { get; set; } = string.Empty;
 
         [Column("auto22_submittime")]
-        public TimeSpan? Auto22SubmitTime { get; set; }
+        public DateTime? Auto22SubmitTime { get; set; }
 
         [Column("fo_crid")]
         [StringLength(100)]

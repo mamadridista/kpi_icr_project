@@ -1,4 +1,6 @@
-﻿using kpi_icr_project.Models;
+﻿using kpi_icr_project.Enums;
+using kpi_icr_project.Models;
+using kpi_icr_project.Utilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -22,7 +24,7 @@ namespace kpi_icr_project.Services
         // ------------------------------
         //  LOGIN
         // ------------------------------
-        public async Task<string?> LoginAsync(string username, string password)
+        public async Task<(string accessToken, string refreshToken)?> LoginAsync(string username, string password)
         {
             var hashedPassword = HashPassword(password);
 
@@ -30,16 +32,29 @@ namespace kpi_icr_project.Services
                 .SingleOrDefaultAsync(u => u.Username == username && u.Password == hashedPassword);
 
             if (user == null)
-                return null; // invalid credentials
+                return null;
 
-            return GenerateToken(user.Id, user.Username, user.Role);
+            // Access Token
+            var accessToken = GenerateToken(user.Id, user.Username, user.Role.ToString());
+
+            // Refresh Token
+            var refreshToken = TokenHelper.GenerateRefreshToken();
+            var refreshTokenHash = TokenHelper.ComputeSha256Hash(refreshToken);
+
+            user.RefreshToken = refreshTokenHash;
+            user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(30);
+
+            await _context.SaveChangesAsync();
+
+            return (accessToken, refreshToken);
         }
+
 
 
         // ------------------------------
         //  REGISTER
         // ------------------------------
-        public async Task<bool> RegisterAsync(string username, string password, string role)
+        public async Task<bool> RegisterAsync(string username, string password, kpi_icr_project.Enums.UserRole role)
         {
             if (await _context.Users.AnyAsync(u => u.Username == username))
                 return false; // user exists
@@ -59,6 +74,42 @@ namespace kpi_icr_project.Services
             return true;
         }
 
+        // ----------------------------
+        //  Refresh Token
+        // ----------------------------
+        public async Task<(string accessToken, string refreshToken)?> RefreshTokenAsync(string refreshToken)
+        {
+            var refreshTokenHash = TokenHelper.ComputeSha256Hash(refreshToken);
+
+            var user = await _context.Users.SingleOrDefaultAsync(u =>
+                u.RefreshToken == refreshTokenHash &&
+                u.RefreshTokenExpiryTime > DateTime.UtcNow
+            );
+
+            if (user == null)
+                return null;
+
+            try
+            {
+                var newAccessToken = GenerateToken(user.Id, user.Username, user.Role.ToString());
+                var newRefreshToken = TokenHelper.GenerateRefreshToken();
+                var newRefreshTokenHash = TokenHelper.ComputeSha256Hash(newRefreshToken);
+
+                user.RefreshToken = newRefreshTokenHash;
+                user.RefreshTokenExpiryTime = DateTime.UtcNow.AddDays(30);
+
+                await _context.SaveChangesAsync();
+
+                return (accessToken:newAccessToken, refreshToken:newRefreshToken);
+            }
+            catch (Exception e)
+            {
+
+                throw;
+            }
+        }
+
+
 
         // ------------------------------
         //  GENERATE JWT
@@ -73,6 +124,7 @@ namespace kpi_icr_project.Services
             new Claim("Id", Id.ToString()),
             new Claim(ClaimTypes.Name, username),
             new Claim(ClaimTypes.Role, role)
+
         };
 
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

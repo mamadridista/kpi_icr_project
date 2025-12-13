@@ -1,0 +1,8 @@
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\kpi_icr_project.csproj.AssemblyReference.cache
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\kpi_icr_project.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\kpi_icr_project.AssemblyInfoInputs.cache
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\kpi_icr_project.AssemblyInfo.cs
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\kpi_icr_project.csproj.CoreCompileInputs.cache
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\kpi_icr_project.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\mamad\source\repos\kpi_icr_project\obj\Debug\net10.0\kpi_icr_project.MvcApplicationPartsAssemblyInfo.cache

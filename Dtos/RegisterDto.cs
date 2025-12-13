@@ -10,7 +10,7 @@ namespace kpi_icr_project.Dtos
         [Required]
         public string Password { get; set; }
 
-        public string Role { get; set; } = "User";
+        public kpi_icr_project.Enums.UserRole Role { get; set; } = kpi_icr_project.Enums.UserRole.User;
     }
 
 }

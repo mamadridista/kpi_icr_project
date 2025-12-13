@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using kpi_icr_project.Enums;
+using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -22,7 +23,11 @@ namespace kpi_icr_project.Models
         public string Password { get; set; }
 
         [Column("Role")]
-        [StringLength(50)]
-        public string? Role { get; set; } = "User";
+        [Required]
+        public UserRole Role { get; set; } = UserRole.User;
+
+        public string? RefreshToken { get; set; }
+
+        public DateTime? RefreshTokenExpiryTime { get; set; }
     }
 }
